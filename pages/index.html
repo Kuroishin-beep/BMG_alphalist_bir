@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMG Outsourcing Inc. - BIR Alphalist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, rgba(71, 85, 105, 0.95), rgba(100, 116, 139, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23475569" width="1200" height="800"/><g opacity="0.1"><circle cx="200" cy="150" r="80" fill="%23fff"/><circle cx="900" cy="600" r="100" fill="%23fff"/><circle cx="1100" cy="200" r="60" fill="%23fff"/></g></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo .b { color: #ff9800; }
+        .logo .m { color: #3b82f6; }
+        .logo .g { color: #10b981; }
+        .logo .company { 
+            color: white; 
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .contact-info {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+        }
+
+        .label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 48px;
+            max-width: 800px;
+            color: white;
+        }
+
+        .hero-title strong {
+            font-weight: 600;
+        }
+
+        .upload-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 16px;
+            padding: 48px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .upload-title {
+            color: #1f2937;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-description {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-type-selector {
+            margin-bottom: 24px;
+        }
+
+        .form-type-label {
+            color: #1f2937;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-type-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-type-option {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-type-option input[type="radio"] {
+            display: none;
+        }
+
+        .form-type-option label {
+            display: block;
+            padding: 12px 16px;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .form-type-option label:hover {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .form-type-option input[type="radio"]:checked + label {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        .form-type-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .form-type-desc {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .upload-zone {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 40px 24px;
+            text-align: center;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .upload-zone.has-file {
+            padding: 24px;
+        }
+
+        .upload-zone:hover {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .upload-zone.dragover {
+            border-color: #10b981;
+            background: #d1fae5;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+
+        .upload-text {
+            color: #1f2937;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .upload-content {
+            pointer-events: none;
+        }
+        
+        .upload-content.hidden {
+            display: none;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .selected-file {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin-top: 16px;
+            margin-bottom: 20px;
+        }
+
+        .selected-file.show {
+            display: flex;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: #10b981;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .file-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .file-info-name {
+            color: #1f2937;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            word-break: break-all;
+        }
+
+        .file-info-size {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .remove-file {
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 8px;
+            transition: all 0.2s;
+        }
+
+        .remove-file:hover {
+            color: #dc2626;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .submit-btn.loading {
+            pointer-events: none;
+        }
+
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .alert-list {
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+
+        .alert-list li {
+            margin: 4px 0;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px 24px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .upload-container {
+                padding: 32px 24px;
+            }
+
+            .form-type-options {
+                flex-direction: column;
+            }
+
+            .form-type-option {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="b">B</span><span class="m">M</span><span class="g">G</span><span class="company">Outsourcing Inc.</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="contact-info">Say hello - info@bmg.co</div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="label">BIR ALPHALIST GENERATOR</div>
+        <h1 class="hero-title">
+            Generate your <strong>BIR Alphalist</strong><br>professionally and efficiently!
+        </h1>
+
+        <div class="upload-container">
+            <div class="upload-header">
+                <h2 class="upload-title">Upload Your Excel File</h2>
+                <p class="upload-description">Drop your Excel file here to generate a compliant BIR Alphalist report instantly</p>
+            </div>
+
+            <div class="alert alert-error" id="errorAlert">
+                <div class="alert-title">Validation Error</div>
+                <div id="errorMessage"></div>
+            </div>
+
+            <div class="alert alert-success" id="successAlert">
+                <div class="alert-title">Success!</div>
+                <div id="successMessage"></div>
+            </div>
+
+            <form id="uploadForm">
+                <div class="form-type-selector">
+                    <label class="form-type-label">Select BIR Form Type</label>
+                    <div class="form-type-options">
+                        <div class="form-type-option">
+                            <input type="radio" id="form71" name="form_type" value="7.1" checked>
+                            <label for="form71">
+                                <div class="form-type-title">Form 7.1</div>
+                                <div class="form-type-desc">Expanded WHT</div>
+                            </label>
+                        </div>
+                        <div class="form-type-option">
+                            <input type="radio" id="form73" name="form_type" value="7.3">
+                            <label for="form73">
+                                <div class="form-type-title">Form 7.3</div>
+                                <div class="form-type-desc">Final WHT</div>
+                            </label>
+                        </div>
+                        <div class="form-type-option">
+                            <input type="radio" id="form75" name="form_type" value="7.5">
+                            <label for="form75">
+                                <div class="form-type-title">Form 7.5</div>
+                                <div class="form-type-desc">Compensation</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <label for="file" class="upload-zone" id="uploadZone">
+                    <div class="upload-content" id="uploadContent">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">Click to upload or drag and drop</div>
+                        <div class="upload-hint">Excel files only (.xls, .xlsx)</div>
+                    </div>
+
+                    <div class="selected-file" id="selectedFile">
+                        <div class="file-icon">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <div class="file-info">
+                            <div class="file-info-name" id="fileName"></div>
+                            <div class="file-info-size" id="fileSize"></div>
+                        </div>
+                        <i class="fas fa-times remove-file" id="removeFile"></i>
+                    </div>
+                </label>
+
+                <input type="file" name="file" id="file" accept=".xls,.xlsx" required>
+
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                    <span id="btnText">Generate DAT File</span>
+                    <i class="fas fa-arrow-right" id="btnIcon"></i>
+                    <div class="spinner" id="btnSpinner" style="display: none;"></div>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const fileInput = document.getElementById('file');
+        const selectedFile = document.getElementById('selectedFile');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const uploadZone = document.getElementById('uploadZone');
+        const uploadContent = document.getElementById('uploadContent');
+        const removeFile = document.getElementById('removeFile');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const errorAlert = document.getElementById('errorAlert');
+        const successAlert = document.getElementById('successAlert');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function displayFile(file) {
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+            uploadContent.style.display = 'none';
+            selectedFile.style.display = 'flex';
+            uploadZone.classList.add('has-file');
+            submitBtn.disabled = false;
+            hideAlerts();
+        }
+
+        function clearFile() {
+            fileInput.value = '';
+            uploadContent.style.display = 'block';
+            selectedFile.style.display = 'none';
+            uploadZone.classList.remove('has-file');
+            submitBtn.disabled = true;
+        }
+
+        function showError(title, details) {
+            errorAlert.classList.add('show');
+            successAlert.classList.remove('show');
+            
+            if (Array.isArray(details)) {
+                errorMessage.innerHTML = '<ul class="alert-list">' + 
+                    details.map(d => `<li>${d}</li>`).join('') + 
+                    '</ul>';
+            } else {
+                errorMessage.textContent = details;
+            }
+        }
+
+        function showSuccess(message) {
+            successAlert.classList.add('show');
+            errorAlert.classList.remove('show');
+            successMessage.textContent = message;
+        }
+
+        function hideAlerts() {
+            errorAlert.classList.remove('show');
+            successAlert.classList.remove('show');
+        }
+
+        function setLoading(loading) {
+            if (loading) {
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+                btnText.textContent = 'Processing...';
+                btnIcon.style.display = 'none';
+                btnSpinner.style.display = 'block';
+            } else {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                btnText.textContent = 'Generate DAT File';
+                btnIcon.style.display = 'block';
+                btnSpinner.style.display = 'none';
+            }
+        }
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                displayFile(this.files[0]);
+            }
+        });
+
+        removeFile.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            clearFile();
+        });
+
+        uploadZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length && (files[0].name.endsWith('.xls') || files[0].name.endsWith('.xlsx'))) {
+                fileInput.files = files;
+                displayFile(files[0]);
+            }
+        });
+
+        uploadForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!fileInput.files || !fileInput.files[0]) {
+                showError('Error', 'Please select a file to upload');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            
+            const formType = document.querySelector('input[name="form_type"]:checked').value;
+            formData.append('form_type', formType);
+
+            setLoading(true);
+            hideAlerts();
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    // File download
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `BIR_Form_${formType.replace('.', '_')}_${new Date().getTime()}.DAT`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    showSuccess('Your BIR Alphalist DAT file has been generated successfully!');
+                    clearFile();
+                } else {
+                    const errorData = await response.json();
+                    if (errorData.details) {
+                        showError('Validation Failed', errorData.details);
+                    } else {
+                        showError('Error', errorData.error || 'Failed to generate file');
+                    }
+                }
+            } catch (error) {
+                showError('Error', 'Network error: ' + error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>
